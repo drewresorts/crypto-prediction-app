@@ -1,3 +1,5 @@
+> **Also in this repo:** [`card-grader/`](card-grader/README.md) is a Pokémon card grade estimator. It gives grade odds for PSA/CGC/BGS/SGC/TAG, says which service to use, and estimates graded value.
+
 ## Crypto Prediction App (v1)
 
 This is a **decision-support** crypto signal app (not auto-trading). It includes:
