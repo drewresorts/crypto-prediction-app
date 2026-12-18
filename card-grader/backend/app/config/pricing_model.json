@@ -1,0 +1,33 @@
+{
+  "_comment": "Fallback price model, used when no graded sales data is available (no PRICECHARTING_TOKEN). Graded value = max(floor, raw_nm_price x multiplier). PSA multipliers are relative to the raw Near-Mint market price; other services are priced as a factor of a PSA reference grade. These are rough 2026 Pokemon-market averages - real premiums vary a lot by card.",
+  "psa_multipliers": {
+    "10": 3.0, "9": 1.1, "8": 0.85, "7": 0.7, "6": 0.6, "5": 0.5, "4": 0.42, "3": 0.36, "2": 0.3, "1": 0.25
+  },
+  "psa10_by_raw_price": [
+    {"max_raw": 10, "mult": 6.0},
+    {"max_raw": 50, "mult": 3.5},
+    {"max_raw": 200, "mult": 2.6},
+    {"max_raw": 1000, "mult": 2.2},
+    {"max_raw": 1e12, "mult": 2.0}
+  ],
+  "era_adjust": {
+    "_comment": "Older cards rarely survive in gem condition, so high grades carry bigger premiums. Applied to grades 9 and 10.",
+    "vintage": {"before_year": 2003, "g10": 4.0, "g9": 1.8},
+    "classic": {"before_year": 2017, "g10": 1.6, "g9": 1.2}
+  },
+  "floors": {"10": 25.0, "9": 15.0, "default": 8.0},
+  "service_factors": {
+    "PSA": {},
+    "CGC": {"Pristine 10": ["10", 1.0], "10": ["10", 0.55], "9.5": ["9", 1.0], "default": 0.85},
+    "BGS": {"Black Label 10": ["10", 3.0], "Pristine 10": ["10", 1.1], "9.5": ["10", 0.6], "9": ["9", 0.85], "default": 0.85},
+    "SGC": {"Pristine 10": ["10", 0.8], "10": ["10", 0.55], "9.5": ["9", 1.0], "default": 0.8},
+    "TAG": {"Pristine 10": ["10", 1.0], "10": ["10", 0.55], "default": 0.75}
+  },
+  "raw_condition_factors": [
+    {"min_score": 8.0, "label": "Near Mint", "factor": 1.0},
+    {"min_score": 6.5, "label": "Lightly Played", "factor": 0.8},
+    {"min_score": 5.0, "label": "Moderately Played", "factor": 0.6},
+    {"min_score": 3.0, "label": "Heavily Played", "factor": 0.4},
+    {"min_score": 0.0, "label": "Damaged", "factor": 0.25}
+  ]
+}

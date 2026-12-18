@@ -1,0 +1,12 @@
+services:
+  card-grader:
+    build: ./backend
+    ports:
+      - "8000:8000"
+    environment:
+      # Claude vision assessment (optional - without it you set condition by hand)
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      # Graded sale prices (optional, paid PriceCharting subscription)
+      PRICECHARTING_TOKEN: ${PRICECHARTING_TOKEN:-}
+      # Higher rate limit on the free Pokemon TCG API (optional)
+      POKEMONTCG_API_KEY: ${POKEMONTCG_API_KEY:-}

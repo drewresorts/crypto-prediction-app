@@ -1,0 +1,74 @@
+{
+  "_comment": "Grading-service fee schedules (USD, per card). Rates move often - verify on each grader's site before submitting. 'status' is 'open', 'paused' or 'verify'. Paused tiers are skipped when choosing a tier. Edit freely; the app reloads this file at startup.",
+  "as_of": "2026-11",
+  "sources": [
+    "https://www.rotowire.com/article/psa-grading-cost-150804",
+    "https://grld.gg/tools/psa-grading-calculator",
+    "https://www.binder-ai.com/guides/card-grading-companies",
+    "https://reverseholo.app/tools/grading-calculator",
+    "https://tcgtalk.com/guides/best-tcg-card-grading-company-2026"
+  ],
+  "services": {
+    "PSA": {
+      "name": "PSA (Professional Sports Authenticator)",
+      "summary": "Highest resale premium for Pokemon; strict centering; long queues at the cheaper tiers.",
+      "tiers": [
+        {"name": "Value", "price": 39.99, "max_value": 500, "turnaround_days": [75, 110], "status": "verify", "note": "Paused Jun 2026, reported reopened late Oct 2026"},
+        {"name": "Standard", "price": 59.99, "max_value": 1000, "turnaround_days": [70, 100], "status": "open"},
+        {"name": "Priority", "price": 79.99, "max_value": 1500, "turnaround_days": [45, 80], "status": "open"},
+        {"name": "Express", "price": 199.0, "max_value": 2500, "turnaround_days": [20, 30], "status": "open"},
+        {"name": "Super Express", "price": 349.0, "max_value": 5000, "turnaround_days": [10, 15], "status": "open"},
+        {"name": "Premier", "price": 599.0, "max_value": 10000, "turnaround_days": [7, 10], "status": "open"},
+        {"name": "Premium 1", "price": 999.0, "max_value": 25000, "turnaround_days": [5, 10], "status": "open"},
+        {"name": "Premium 3", "price": 2999.0, "max_value": 100000, "turnaround_days": [5, 10], "status": "open"}
+      ]
+    },
+    "CGC": {
+      "name": "CGC Cards",
+      "summary": "Cheapest bulk option; known for strict surface grading; Pristine 10 label for flawless cards.",
+      "tiers": [
+        {"name": "Bulk (25+ cards)", "price": 17.0, "max_value": 500, "turnaround_days": [90, 150], "status": "open", "min_cards": 25},
+        {"name": "Economy", "price": 20.0, "max_value": 1000, "turnaround_days": [60, 90], "status": "open"},
+        {"name": "Standard", "price": 55.0, "max_value": 3000, "turnaround_days": [10, 20], "status": "open"},
+        {"name": "Express", "price": 100.0, "max_value": 10000, "turnaround_days": [5, 10], "status": "open"}
+      ]
+    },
+    "BGS": {
+      "name": "Beckett Grading Services",
+      "summary": "Sub-grades on every card; Black Label 10 (all four sub-grades 10) carries a large premium.",
+      "tiers": [
+        {"name": "Base (with sub-grades)", "price": 17.95, "max_value": 500, "turnaround_days": [60, 120], "status": "verify", "note": "Reported paused Oct 2026"},
+        {"name": "Standard", "price": 34.95, "max_value": 1500, "turnaround_days": [30, 45], "status": "verify", "note": "Reported paused Oct 2026"},
+        {"name": "Express", "price": 79.95, "max_value": 2500, "turnaround_days": [10, 15], "status": "open"}
+      ]
+    },
+    "SGC": {
+      "name": "SGC (Sportscard Guaranty)",
+      "summary": "Fast and consistent; lower Pokemon resale premium than PSA.",
+      "tiers": [
+        {"name": "Standard", "price": 50.0, "max_value": 1500, "turnaround_days": [40, 60], "status": "open"},
+        {"name": "Standard (high value)", "price": 85.0, "max_value": 3500, "turnaround_days": [40, 60], "status": "open"},
+        {"name": "Expedited", "price": 150.0, "max_value": 10000, "turnaround_days": [2, 5], "status": "open"}
+      ]
+    },
+    "TAG": {
+      "name": "TAG Grading",
+      "summary": "Computer-vision grading with a 1000-point score and a defect map; strict, very consistent.",
+      "tiers": [
+        {"name": "Base", "price": 39.95, "max_value": 500, "turnaround_days": [45, 75], "status": "verify", "note": "Price not shown on TAG's site in Oct 2026"},
+        {"name": "Standard", "price": 59.95, "max_value": 1000, "turnaround_days": [30, 45], "status": "open"},
+        {"name": "Express", "price": 149.95, "max_value": 5000, "turnaround_days": [5, 10], "status": "open"}
+      ]
+    }
+  },
+  "shipping": {
+    "_comment": "Round-trip shipping + insurance for one submission, split across the cards in it.",
+    "per_submission": 30.0,
+    "per_card_handling": 1.0
+  },
+  "selling": {
+    "_comment": "Marketplace fees applied to both the raw and the graded sale (eBay-style defaults).",
+    "fee_pct": 0.1325,
+    "fee_fixed": 0.40
+  }
+}
